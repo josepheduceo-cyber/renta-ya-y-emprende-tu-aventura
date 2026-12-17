@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cómo funciona | Renta YA</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--rojo:#d7141a;--vino:#8e0b12;--fondo:#fff;--suave:#fff0f0;--texto:#2a0a0c;--link:#b50f15}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--fondo:#190708;--suave:#2b0d10;--texto:#fff3f3;--link:#ff8d91}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font:17px/1.55 Barlow,Arial,sans-serif;background:var(--fondo);color:var(--texto)}
+h1,h2,.logo{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;font-weight:800;line-height:1}
+h1{font-size:clamp(3rem,9vw,6.5rem)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:28px}
+section,.w{padding:64px max(20px,calc((100% - 1100px)/2))}
+header{position:sticky;top:0;z-index:5;background:#fff;color:#d7141a;border-bottom:5px solid var(--rojo);display:flex;flex-wrap:wrap;gap:20px;align-items:center;padding:8px max(20px,calc((100% - 1100px)/2))}
+.logo{font:800 2rem Barlow,Arial,sans-serif;margin-right:auto;text-decoration:none;color:#d7141a;background:#fff;border-radius:10px;display:inline-block}
+.logo img{display:block;height:76px;width:auto}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#b50f15;text-decoration:none;font-weight:600}
+.hero{background:linear-gradient(112deg,#d7141a 0 68%,#fff 68% 70%,#8e0b12 70% 73%,#fff 73%);color:#fff;padding-bottom:40px}
+.hero p{max-width:30rem;font-size:1.25rem;margin-top:16px}
+form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;background:#fff;color:#2a0a0c;padding:18px;margin-top:40px;border-radius:14px;border-bottom:8px solid #8e0b12}
+label{font-weight:600;font-size:.9rem}
+input{width:100%;padding:11px;border:2px solid #f1c4c6;border-radius:8px;font:inherit;background:#fff;color:#2a0a0c}
+button,.btn{font:600 1rem Barlow,Arial,sans-serif;background:var(--rojo);color:#fff;border:2px solid var(--rojo);border-radius:8px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-block;align-self:end}
+:focus-visible{outline:3px solid #ffb3b6;outline-offset:2px}
+#aviso{grid-column:1/-1;font-weight:600}
+.g{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tint{background:var(--suave)}
+h3{font-size:1.25rem;margin-bottom:6px}
+.item{border-top:6px solid var(--rojo);padding-top:14px}
+ol.g{list-style-position:inside}
+ol li::marker{color:var(--link);font:italic 800 2.4rem 'Barlow Condensed',sans-serif}
+.auto{border:2px solid var(--rojo);border-radius:14px;overflow:hidden}
+.auto svg{display:block;width:100%;background:var(--rojo);color:#fff;padding:20px 40px}
+.auto div{padding:16px}
+.rojo{background:var(--rojo);color:#fff}
+.rojo>div>div{background:#fff;color:#2a0a0c;padding:28px;border-radius:14px}
+.rojo button,.rojo .btn{background:#d7141a;margin-top:16px}
+details{border-bottom:2px solid var(--suave);padding:16px 0}
+summary{font-weight:600;cursor:pointer}
+details p{margin-top:8px}
+footer{background:#8e0b12;color:#fff}
+footer a{color:#fff}
+footer .logo{padding:10px;margin-bottom:12px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:#d7141a;color:#fff;border:2px solid #fff;border-radius:99px;padding:10px 20px;font-weight:600;text-decoration:none}
+header .wa{border-color:#d7141a}
+.flota-wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:9;box-shadow:0 4px 14px #0006}
+footer.w{padding-bottom:110px}
+@media(max-width:760px){form{grid-template-columns:1fr}.hero{background:#d7141a}}
+
+/* Adaptación a todos los dispositivos */
+html{-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+body{overflow-wrap:break-word}
+input{min-width:0;min-height:48px;font-size:16px}
+label,.g>*{min-width:0}
+button,.btn,.wa{min-height:48px;justify-content:center;text-align:center}
+nav a{padding:8px 0}
+summary{padding:8px 0}
+.logo img{width:150px;height:84px;object-fit:cover;object-position:50% 35%}
+.g{grid-template-columns:repeat(4,minmax(0,1fr))}
+#tarifas .g{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rojo>div>div{display:flex;flex-direction:column;align-items:flex-start}
+.rojo .btn{margin-top:auto;align-self:flex-start}
+.rojo p{margin-bottom:16px}
+/* Tablet y laptop pequeña */
+@media(max-width:1023px){
+  .g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  form{grid-template-columns:1fr 1fr}
+  form label:first-child,form button{grid-column:1/-1}
+  .hero{background:linear-gradient(160deg,#d7141a 75%,#8e0b12 75%)}
+}
+/* Celular */
+@media(max-width:700px){
+  html{scroll-padding-top:128px}
+  body{font-size:16px}
+  section,.w{padding-top:44px;padding-bottom:44px}
+  header{gap:4px 12px;padding:6px 16px}
+  .logo img{width:112px;height:63px}
+  header .wa{padding:8px 16px;min-height:44px}
+  nav{order:3;width:100%;justify-content:space-between;gap:12px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:.95rem}
+  form{grid-template-columns:1fr;margin-top:28px;padding:16px}
+  .g,#tarifas .g{grid-template-columns:1fr}
+  .auto svg{padding:16px 22%}
+  .flota-wa{font-size:0;width:60px;height:60px;padding:0;border-radius:50%}
+  .flota-wa::after{content:"Chat";font-size:1rem}
+}
+/* Pantallas grandes */
+@media(min-width:1600px){
+  body{font-size:19px}
+  section,.w{padding-left:calc((100% - 1320px)/2);padding-right:calc((100% - 1320px)/2)}
+  header{padding-left:calc((100% - 1320px)/2);padding-right:calc((100% - 1320px)/2)}
+}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.portada{display:block;width:100%;height:auto;border:6px solid #fff;border-radius:14px}
+@media(max-width:1023px){.intro{grid-template-columns:minmax(0,1fr);gap:24px}}
+/* Portada expandida de borde a borde */
+.hero{background:var(--rojo);padding:0 0 40px}
+.intro{display:block;position:relative}
+.portada{width:100%;height:auto;min-height:440px;object-fit:cover;object-position:70% 100%;border:0;border-radius:0}
+.intro::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#d7141a 0 14%,rgba(215,20,26,.75) 30%,rgba(215,20,26,0) 52%);pointer-events:none}
+.intro>div{position:absolute;z-index:1;top:50%;transform:translateY(-50%);left:max(20px,calc((100% - 1100px)/2));max-width:440px;text-shadow:0 2px 8px #0007}
+.intro h1{font-size:clamp(3.5rem,7vw,6.5rem)}
+.hero form{margin:28px max(20px,calc((100% - 1100px)/2)) 0}
+@media(min-width:1600px){.intro>div,.hero form{left:calc((100% - 1320px)/2)}.hero form{margin-left:calc((100% - 1320px)/2);margin-right:calc((100% - 1320px)/2);left:auto}}
+@media(max-width:1023px){
+  .intro::after{content:none}
+  .intro>div{position:static;transform:none;max-width:none;padding:36px 20px 24px;text-shadow:none}
+  .portada{height:clamp(240px,50vw,480px);min-height:0}
+  .hero form{margin:24px 16px 0}
+}
+/* Destinos, clientes y ubicación */
+select{width:100%;min-height:48px;padding:11px;border:2px solid #f1c4c6;border-radius:8px;font:inherit;font-size:16px;background:#fff;color:#2a0a0c}
+@media(min-width:1024px){.hero form{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.destinos{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin-top:32px}
+.destinos li{background:var(--rojo);color:#fff;border-radius:99px;padding:6px 16px;font-weight:600}
+.galeria{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:1024px){.galeria{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.galeria button{padding:0;border:0;min-height:0;border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#f1c4c6;cursor:zoom-in}
+.galeria img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+#visor{margin:auto;border:0;border-radius:12px;padding:10px;background:#fff;max-width:94vw;text-align:center}
+#visor::backdrop{background:#000c}
+#visor img{display:block;max-width:100%;max-height:75vh;margin:0 auto 10px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+#ubicacion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.mapa{width:100%;height:360px;border:3px solid var(--rojo);border-radius:14px}
+@media(max-width:1023px){#ubicacion{grid-template-columns:minmax(0,1fr)}.mapa{height:300px}}
+/* Barra de reserva */
+.hero{padding-top:28px}
+#reserva{display:block;position:relative;z-index:4;background:none;border:0;padding:0;margin:0 max(16px,calc((100% - 1100px)/2)) 28px;color:#2a0a0c;text-shadow:none}
+#reserva button{min-height:0;align-self:auto}
+#reserva .barra{display:grid;grid-template-columns:1.3fr 1.2fr 1.2fr auto;background:#fff;border-radius:14px;box-shadow:0 10px 28px #0004}
+#reserva .seg{display:block;padding:12px 16px;border-right:1px solid #f1c4c6;min-width:0}
+#reserva .t{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+#reserva .barra input{border:0;border-radius:6px;padding:0;min-height:40px}
+.par{display:grid;grid-template-columns:1.4fr 1fr;gap:8px}
+.par>div{position:relative}
+#reserva .sel{width:100%;justify-content:space-between;display:flex;align-items:center;background:none;color:#2a0a0c;border:0;border-radius:6px;padding:8px 4px;font-weight:400;font-size:1rem;white-space:nowrap}
+.sel::after{content:"⌄";margin-left:6px}
+#reserva .enviar{margin:14px;align-self:center;border-radius:99px;min-height:52px;padding:12px 30px}
+#reserva .enviar.off{background:#eee;border-color:#eee;color:#777}
+.pop{position:absolute;top:calc(100% + 8px);left:0;background:#fff;border-radius:8px;box-shadow:0 10px 30px #0006;z-index:9}
+.pop[hidden]{display:none}
+.cal{width:290px;padding:12px}
+.cal .cab{display:flex;justify-content:space-between;align-items:center;font-weight:600;margin-bottom:8px}
+.cal .rej{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:4px}
+#reserva .pop button{background:#fff;color:#2a0a0c;border:0;border-radius:99px;padding:0;height:36px;font-weight:400}
+#reserva .cal .cab button{width:36px;font-size:1.5rem}
+#reserva .pop button.on{background:var(--rojo);color:#fff}
+#reserva .pop button:disabled{color:#bbb;cursor:default}
+.horas{width:110px;max-height:264px;overflow-y:auto}
+#reserva .horas button{display:block;width:100%;border-radius:0;height:44px}
+#reserva .info{max-width:none;margin:12px 0 0;color:#fff;font-size:1rem;font-weight:600}
+#reserva .extra{border:0;padding:4px 0 0;color:#fff}
+#reserva .campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;background:#fff;color:#2a0a0c;padding:16px;border-radius:14px;margin-top:8px}
+#reserva .campos .ancho{grid-column:1/-1}
+#reserva #pista{margin:0;max-width:none;font-size:.95rem}
+@media(max-width:1023px){
+  #reserva .barra{grid-template-columns:1fr 1fr}
+  #reserva .barra>label,#reserva .enviar{grid-column:1/-1}
+  #reserva .seg{border-bottom:1px solid #f1c4c6}
+  #reserva .campos{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+  #reserva .barra,#reserva .campos{grid-template-columns:minmax(0,1fr)}
+  .cal{width:min(290px,100vw - 48px)}
+  .par>div:last-child .pop{left:auto;right:0}
+}
+@media(min-width:1600px){#reserva{margin-left:calc((100% - 1320px)/2);margin-right:calc((100% - 1320px)/2)}}
+/* Catálogo de vehículos */
+.modelo{display:flex;flex-direction:column;gap:12px;background:#fff;border:3px solid var(--rojo);border-radius:16px;padding:8px}
+.modelo img{display:block;width:100%;aspect-ratio:3/4;object-fit:contain}
+.modelo .btn{margin-top:auto;align-self:stretch;border-radius:99px}
+@media(max-width:700px){.modelo{width:100%;max-width:360px;justify-self:center}}
+@media(min-width:1024px){#flota .g{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<script>
+// Prueba otras extensiones si el logo no es .png
+function otroLogo(img){
+  const ext=["jpg","jpeg","png","webp","svg"], i=+(img.dataset.i||0);
+  if(i<ext.length){img.dataset.i=i+1; img.src=img.getAttribute("src").replace(/\w+$/,ext[i]);} else img.onerror=null;
+}
+</script>
+<style>
+.cf{background:var(--rojo);color:#fff;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.cf h1{font-size:clamp(2.6rem,6vw,5rem)}
+.cf p{margin:16px 0 24px;font-size:1.2rem}
+.cf .btn{background:#fff;color:#b50f15;border-color:#fff;border-radius:99px}
+.cf img,.fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px}
+.centro{text-align:center}
+.centro>p{max-width:44rem;margin:0 auto 32px}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.paso span{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 16px;border-radius:50%;background:var(--rojo);color:#fff;font-size:2.4rem;font-weight:600}
+.fotos{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.centro .btn{margin-top:32px;border-radius:99px}
+@media(max-width:760px){.cf,.tres,.fotos{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body id="arriba">
+<header>
+  <a class="logo" href="renta-ya.html#inicio"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></a>
+  <nav><a href="renta-ya.html#clientes">Clientes</a><a href="como-funciona.html">Cómo funciona</a><a href="renta-ya.html#flota">Vehículos</a><a href="tarifas.html">Tarifas</a><a href="renta-ya.html#faq">Preguntas</a><a href="renta-ya.html#ubicacion">Ubicación</a></nav>
+  <a class="wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">WhatsApp</a>
+</header>
+<section class="cf">
+  <div><h1>Cómo funciona Renta YA</h1><p>Es muy sencillo: elige, confirma y recibe tu auto donde estés.</p><a class="btn" href="renta-ya.html#inicio">Reservar ahora</a></div>
+  <img src="assets/clientes/01.jpg" alt="Clientes de Renta YA junto a su vehículo" onerror="otroLogo(this)">
+</section>
+<section class="centro">
+  <h2>Cómo alquilar tu auto</h2>
+  <p>Solo necesitas tus documentos vigentes y unos minutos para enviarnos la solicitud.</p>
+  <div class="tres"><div class="paso"><span aria-hidden="true">1</span><h3>Elige y solicita</h3><p>Escoge el vehículo, las fechas y el lugar de entrega en la web o por WhatsApp.</p></div><div class="paso"><span aria-hidden="true">2</span><h3>Verificamos tus datos</h3><p>Revisamos tu DNI o pasaporte y tu licencia de conducir. Te confirmamos disponibilidad, precio y condiciones.</p></div><div class="paso"><span aria-hidden="true">3</span><h3>Recibe tu auto</h3><p>Firmas el contrato y te lo entregamos en el aeropuerto, hotel o terminal, sin costo de entrega.</p></div></div>
+  <a class="btn" href="tarifas.html" target="_blank">Ver planes</a>
+</section>
+<section class="tint centro">
+  <h2>Reserva de ida y vuelta</h2>
+  <p>Acordamos dónde y cuándo recibes el auto, y dónde y cuándo lo devuelves. Todo se coordina por WhatsApp.</p>
+  <div class="fotos"><img src="assets/clientes/03.jpg" alt="Entrega de una minivan a clientes" loading="lazy" onerror="otroLogo(this)"><img src="assets/clientes/09.jpg" alt="Grupo de clientes antes de salir de viaje" loading="lazy" onerror="otroLogo(this)"></div>
+</section>
+<section class="centro">
+  <h2>Nuestras reglas de uso</h2>
+  <p>Cuidar el auto permite que cada cliente disfrute su viaje.</p>
+  <div class="tres"><div class="paso"><span aria-hidden="true">🧼</span><h3>Cuida el auto</h3><p>No fumes dentro y devuélvelo limpio. La limpieza extraordinaria puede tener un cargo.</p></div><div class="paso"><span aria-hidden="true">⛽</span><h3>Combustible</h3><p>Devuélvelo con el nivel de combustible que indica tu contrato.</p></div><div class="paso"><span aria-hidden="true">⏳</span><h3>Devuelve a tiempo</h3><p>Entrégalo en el punto y la hora acordados. El retraso puede generar cargos adicionales.</p></div></div>
+</section>
+<section id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Cómo reservo?</summary><p>Completa la barra de reserva de la web o escríbenos por WhatsApp con el lugar, las fechas y el vehículo que prefieres.</p></details><details><summary>¿Qué requisitos necesito?</summary><p>DNI o pasaporte y licencia de conducir vigente. Consúltanos la edad mínima, la garantía y las condiciones para licencias extranjeras.</p></details><details><summary>¿Cuánto demora la confirmación?</summary><p>Depende de la disponibilidad y de la revisión de tus documentos. Escríbenos con anticipación.</p></details><details><summary>¿Cómo recibo el auto?</summary><p>Coordinamos la hora y el lugar. Revisas el vehículo con nosotros, firmas el contrato y recibes las llaves.</p></details><details><summary>¿Quién puede conducirlo?</summary><p>Solo las personas registradas como conductores en tu contrato.</p></details><details><summary>¿Dónde lo devuelvo?</summary><p>En el punto acordado al reservar.</p></details><details><summary>¿Puedo ampliar mi alquiler?</summary><p>Sí, si el auto está disponible. Avísanos por WhatsApp antes de tu hora de devolución.</p></details><details><summary>¿Qué pasa si me retraso?</summary><p>Avísanos cuanto antes. El tiempo extra y los cargos por demora se aplican según tu contrato.</p></details><details><summary>¿Cómo cancelo o cambio mi reserva?</summary><p>Escríbenos por WhatsApp lo antes posible. Las condiciones de cancelación se informan antes de confirmar.</p></details><details><summary>¿Qué hago si el auto tiene un daño?</summary><p>Antes de salir, revísalo por dentro y por fuera, toma fotos y repórtanos cualquier detalle.</p></details><details><summary>¿Y si tengo un accidente o una avería?</summary><p>Ponte a salvo, llama a emergencias si hay heridos y avisa a la Policía. Luego contáctanos al +51 930 979 269.</p></details><details><summary>¿Está incluido el combustible?</summary><p>Consulta las condiciones de combustible al reservar.</p></details>
+  <p><a class="btn" style="margin-top:24px" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Tengo otra consulta</a></p>
+</section>
+<footer class="w">
+  <div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div>
+  <p>RUC: 10418381251<br>Calle Chihuampata 345, San Blas, Cusco, Perú<br>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p>
+  <p><a href="#arriba">Volver arriba</a></p>
+</footer>
+<a class="wa flota-wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+</body>
+</html>
