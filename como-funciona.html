@@ -199,12 +199,13 @@ function otroLogo(img){
 .centro .btn{margin-top:32px;border-radius:99px}
 @media(max-width:760px){.cf,.tres,.fotos{grid-template-columns:minmax(0,1fr)}}
 </style>
+<script src="auth.js" defer></script>
 </head>
 <body id="arriba">
 <header>
   <a class="logo" href="renta-ya.html#inicio"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></a>
   <nav><a href="renta-ya.html#clientes">Clientes</a><a href="como-funciona.html">Cómo funciona</a><a href="renta-ya.html#flota">Vehículos</a><a href="tarifas.html">Tarifas</a><a href="renta-ya.html#faq">Preguntas</a><a href="renta-ya.html#ubicacion">Ubicación</a></nav>
-  <a class="wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="acceso" id="acceso"><a class="ayuda" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20necesito%20ayuda." target="_blank" rel="noopener">Ayuda</a><a href="cuenta.html#login">Iniciar sesión</a><a class="unirse" href="cuenta.html#unirse">Unirse</a></div>
 </header>
 <section class="cf">
   <div><h1>Cómo funciona Renta YA</h1><p>Es muy sencillo: elige, confirma y recibe tu auto donde estés.</p><a class="btn" href="renta-ya.html#inicio">Reservar ahora</a></div>
@@ -232,10 +233,28 @@ function otroLogo(img){
   <p><a class="btn" style="margin-top:24px" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20tengo%20una%20consulta." target="_blank" rel="noopener">Tengo otra consulta</a></p>
 </section>
 <footer class="w">
-  <div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div>
-  <p>RUC: 10418381251<br>Calle Chihuampata 345, San Blas, Cusco, Perú<br>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p>
-  <p><a href="#arriba">Volver arriba</a></p>
+  <img class="fondo" src="assets/fondo.01.jpg" alt="" aria-hidden="true" onerror="otroLogo(this)">
+  <div class="fcol"><div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div><p>Alquila fácil, explora sin límites. Autos en Cusco con entrega en aeropuerto, hotel o terminal.</p></div>
+  <div class="fcol"><h3>Contacto</h3><p>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p><p>Calle Chihuampata 345, San Blas, Cusco, Perú</p><p>Atención solo con cita</p></div>
+  <div class="fcol"><h3>Enlaces</h3><ul><li><a href="renta-ya.html#clientes">Clientes</a></li><li><a href="como-funciona.html">Cómo funciona</a></li><li><a href="renta-ya.html#flota">Vehículos</a></li><li><a href="tarifas.html">Tarifas</a></li><li><a href="renta-ya.html#faq">Preguntas</a></li><li><a href="renta-ya.html#ubicacion">Ubicación</a></li></ul></div>
+  <p class="fpie">© 2026 Renta YA · RUC: 10418381251 · <a href="#">Volver arriba</a></p>
+<div class="legal"><a class="libro" href="reclamaciones.html">📖 Libro de Reclamaciones</a><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></div>
 </footer>
 <a class="wa flota-wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+<style>
+/* Pie de página compartido */
+footer.w{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;padding:64px max(20px,calc((100% - 1100px)/2)) 110px;border-top:6px solid #ee3a3f;color:#fff;text-align:left;background:linear-gradient(160deg,#4d0509 0%,#7a0a10 50%,#a30d13 100%)}
+footer .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:-2;pointer-events:none}
+footer.w::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(160deg,rgba(77,5,9,.78) 0%,rgba(122,10,16,.55) 50%,rgba(163,13,19,.45) 100%)}
+footer h3{font:800 1.6rem 'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;margin-bottom:12px;color:#fff}
+footer .fcol p,footer li{margin-bottom:8px;color:#fff}
+footer ul{list-style:none}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid #ffffff66;margin:0}
+footer .logo{display:inline-block;background:#fff;border-radius:10px;padding:10px;margin-bottom:12px;border:0}
+footer .fpie{grid-column:1/-1;border-top:1px solid #ffffff44;padding-top:18px;font-size:.95rem;margin:0}
+footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding-top:6px}
+footer .libro{border:2px solid #fff;border-radius:10px;padding:8px 16px;font-weight:600;background:#ffffff1a}
+@media(max-width:900px){footer.w{grid-template-columns:minmax(0,1fr)}}
+</style>
 </body>
 </html>
