@@ -215,6 +215,50 @@ select{width:100%;min-height:48px;padding:11px;border:2px solid #f1c4c6;border-r
 #reserva .lugares button{background:none;width:100%;text-align:left;justify-content:flex-start;border-radius:6px;height:42px}
 @media(max-width:1023px){#reserva .barra>.dest{grid-column:1/-1}}
 @media(max-width:700px){.lugares{width:100%}}
+/* Rojos variados en la sección de planes */
+#tarifas.rojo{background:
+  linear-gradient(115deg,transparent 0 58%,rgba(255,255,255,.10) 58% 60%,rgba(94,6,11,.35) 60% 64%,transparent 64%),
+  linear-gradient(135deg,#a30d13 0%,#d7141a 38%,#ee3a3f 68%,#b50f15 100%)}
+/* Tonalidades de rojo y detalles de diseño */
+#faq{background:linear-gradient(115deg,transparent 0 70%,rgba(255,255,255,.08) 70% 72%,rgba(60,3,6,.30) 72% 76%,transparent 76%),linear-gradient(160deg,#6e080d 0%,#a30d13 45%,#d7141a 100%);color:#fff}
+#faq details{background:#fff;color:#2a0a0c;border:0;border-radius:14px;padding:6px 22px;margin-bottom:12px;box-shadow:0 6px 16px #0003}
+#faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none;padding:12px 0}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--rojo);color:#fff;font-size:1.4rem}
+#faq details[open] summary::after{content:"−"}
+#faq details p{padding-bottom:14px}
+#ubicacion{background:linear-gradient(120deg,transparent 0 55%,rgba(255,255,255,.10) 55% 57%,rgba(94,6,11,.30) 57% 61%,transparent 61%),linear-gradient(135deg,#b50f15 0%,#d7141a 40%,#ee3a3f 100%);color:#fff}
+#ubicacion .btn{background:#fff;color:#b50f15;border-color:#fff;border-radius:99px}
+#ubicacion .mapa{border-color:#fff}
+footer.w{background:linear-gradient(160deg,#4d0509 0%,#7a0a10 50%,#a30d13 100%);display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px;padding-bottom:110px;border-top:6px solid #ee3a3f}
+footer h3{font:800 1.6rem 'Barlow Condensed','Arial Narrow',sans-serif;font-style:italic;margin-bottom:12px}
+footer .fcol p,footer li{margin-bottom:8px}
+footer ul{list-style:none}
+footer a{text-decoration:none;border-bottom:1px solid #ffffff66}
+footer .fpie{grid-column:1/-1;border-top:1px solid #ffffff44;padding-top:18px;font-size:.95rem}
+@media(max-width:900px){footer.w{grid-template-columns:minmax(0,1fr)}}
+/* Franjas simétricas unidas en el borde de cada sección */
+#tarifas.rojo{background:linear-gradient(135deg,#a30d13 0%,#d7141a 38%,#ee3a3f 68%,#b50f15 100%)}
+#faq{background:linear-gradient(160deg,#6e080d 0%,#a30d13 45%,#d7141a 100%)}
+#ubicacion{background:linear-gradient(135deg,#b50f15 0%,#d7141a 40%,#ee3a3f 100%)}
+#tarifas,#faq,#ubicacion{position:relative;overflow:hidden}
+#tarifas>*,#faq>*,#ubicacion>*{position:relative;z-index:1}
+#tarifas::after,#faq::before,#faq::after,#ubicacion::before{content:"";position:absolute;z-index:0;right:14%;width:150px;height:170px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.12) 0 34%,transparent 34% 42%,rgba(60,3,6,.30) 42% 100%)}
+#tarifas::after,#faq::after{bottom:0;transform-origin:bottom center;transform:skewX(26deg)}
+#faq::before,#ubicacion::before{top:0;transform-origin:top center;transform:skewX(-26deg)}
+@media(max-width:700px){#tarifas::after,#faq::before,#faq::after,#ubicacion::before{width:90px;height:110px}}
+/* Fondo translúcido en el pie de página */
+footer.w{position:relative;overflow:hidden;isolation:isolate}
+footer .fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;z-index:-2;pointer-events:none}
+footer.w::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(160deg,rgba(77,5,9,.78) 0%,rgba(122,10,16,.55) 50%,rgba(163,13,19,.45) 100%)}
+/* Carrusel de clientes */
+.pista.galeria{display:flex;gap:16px}
+.pista.galeria button{flex:0 0 calc((100% - 48px)/4);scroll-snap-align:start;aspect-ratio:4/3;border:0;padding:0;border-radius:12px;overflow:hidden;background:#f1c4c6;cursor:zoom-in;box-shadow:0 3px 14px #0003}
+.pista.galeria img{display:block;width:100%;height:100%;object-fit:cover}
+#clientes .flechas small{color:inherit;opacity:.85}
+@media(max-width:1023px){.pista.galeria button{flex-basis:calc((100% - 16px)/2)}}
+@media(max-width:600px){.pista.galeria button{flex-basis:85%}}
 </style>
 <script>
 // Prueba otras extensiones si el logo no es .png
@@ -223,12 +267,13 @@ function otroLogo(img){
   if(i<ext.length){img.dataset.i=i+1; img.src=img.getAttribute("src").replace(/\w+$/,ext[i]);} else img.onerror=null;
 }
 </script>
+<script src="auth.js" defer></script>
 </head>
 <body>
 <header>
   <a class="logo" href="#inicio"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></a>
   <nav><a href="#clientes">Clientes</a><a href="como-funciona.html" target="_blank">Cómo funciona</a><a href="#flota">Vehículos</a><a href="tarifas.html" target="_blank">Tarifas</a><a href="#faq">Preguntas</a><a href="#ubicacion">Ubicación</a></nav>
-  <a class="wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">WhatsApp</a>
+  <div class="acceso" id="acceso"><a class="ayuda" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20necesito%20ayuda." target="_blank" rel="noopener">Ayuda</a><a href="cuenta.html#login">Iniciar sesión</a><a class="unirse" href="cuenta.html#unirse">Unirse</a></div>
 </header>
 
 <section class="hero" id="inicio">
@@ -279,7 +324,7 @@ function otroLogo(img){
 
 <section class="tint" id="clientes">
   <h2>Clientes que ya viajaron con nosotros</h2>
-  <div class="galeria">
+  <div class="pista galeria">
     <button type="button" aria-label="Ampliar foto 1"><img src="assets/clientes/01.jpg" alt="Clientes de Renta YA, foto 1" loading="lazy" onerror="otroLogo(this)"></button>
     <button type="button" aria-label="Ampliar foto 2"><img src="assets/clientes/02.jpg" alt="Clientes de Renta YA, foto 2" loading="lazy" onerror="otroLogo(this)"></button>
     <button type="button" aria-label="Ampliar foto 3"><img src="assets/clientes/03.jpg" alt="Clientes de Renta YA, foto 3" loading="lazy" onerror="otroLogo(this)"></button>
@@ -291,6 +336,8 @@ function otroLogo(img){
     <button type="button" aria-label="Ampliar foto 9"><img src="assets/clientes/09.jpg" alt="Clientes de Renta YA, foto 9" loading="lazy" onerror="otroLogo(this)"></button>
     <button type="button" aria-label="Ampliar foto 10"><img src="assets/clientes/10.jpg" alt="Clientes de Renta YA, foto 10" loading="lazy" onerror="otroLogo(this)"></button>
   </div>
+  <div class="flechas"><small>Toca una foto para ampliarla.</small>
+    <div><button type="button" aria-label="Fotos anteriores">←</button><button type="button" aria-label="Fotos siguientes">→</button></div></div>
   <dialog id="visor" aria-label="Foto ampliada"><img alt=""><button type="button">Cerrar</button></dialog>
 </section>
 
@@ -356,9 +403,21 @@ function otroLogo(img){
 </section>
 
 <footer class="w">
-  <div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div>
-  <p>RUC: 10418381251<br>Calle Chihuampata 345, San Blas, Cusco, Perú<br>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p>
-  <p><a href="#inicio">Volver arriba</a></p>
+  <img class="fondo" src="assets/fondo.01.jpg" alt="" aria-hidden="true" onerror="otroLogo(this)">
+  <div class="fcol"><div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div><p>Alquila fácil, explora sin límites. Autos en Cusco con entrega en aeropuerto, hotel o terminal.</p></div>
+  <div class="fcol"><h3>Contacto</h3><p>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p><p>Calle Chihuampata 345, San Blas, Cusco, Perú</p><p>Atención solo con cita</p></div>
+  <div class="fcol"><h3>Enlaces</h3><ul><li><a href="#clientes">Clientes</a></li><li><a href="como-funciona.html">Cómo funciona</a></li><li><a href="#flota">Vehículos</a></li><li><a href="tarifas.html">Tarifas</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#ubicacion">Ubicación</a></li></ul></div>
+  <p class="fpie">© 2026 Renta YA · RUC: 10418381251 · <a href="#inicio">Volver arriba</a></p>
+<div class="legal"><a class="libro" href="reclamaciones.html">📖 Libro de Reclamaciones</a><a href="privacidad.html">Política de privacidad</a><a href="terminos.html">Términos y condiciones</a></div>
+<style>footer .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;padding-top:6px}footer .legal a{color:#fff}footer .libro{border:2px solid #fff;border-radius:10px;padding:8px 16px;font-weight:600;text-decoration:none;background:#ffffff1a}/* Botón flotante de WhatsApp: negro con neón violeta */
+.wa.flota-wa{background:#0a0a10;color:#fff;border:2px solid #b44cff;
+  text-shadow:0 0 6px #e1b8ff,0 0 14px #b44cff;
+  box-shadow:0 0 6px #b44cff,0 0 16px #a020f0,0 0 34px rgba(160,32,240,.6),inset 0 0 10px rgba(180,76,255,.45);
+  animation:neon-violeta 2.8s ease-in-out infinite;transition:transform .2s}
+.wa.flota-wa:hover{transform:scale(1.05);box-shadow:0 0 10px #d28bff,0 0 26px #b44cff,0 0 56px rgba(160,32,240,.85),inset 0 0 14px rgba(200,120,255,.6)}
+@keyframes neon-violeta{50%{box-shadow:0 0 4px #b44cff,0 0 10px #a020f0,0 0 22px rgba(160,32,240,.45),inset 0 0 6px rgba(180,76,255,.3)}}
+@media(prefers-reduced-motion:reduce){.wa.flota-wa{animation:none}}
+</style>
 </footer>
 
 <a class="wa flota-wa" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
@@ -463,16 +522,20 @@ document.querySelectorAll(".galeria button").forEach(b => b.addEventListener("cl
 visor.addEventListener("click", e => { if (e.target !== grande) visor.close(); });
 </script>
 <script>
-const pista = document.querySelector(".pista"), ant = document.getElementById("ant"), sig = document.getElementById("sig");
-function flechas() {
-  ant.disabled = pista.scrollLeft <= 8;
-  sig.disabled = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 8;
-}
-ant.onclick = () => pista.scrollBy({left: -pista.clientWidth});
-sig.onclick = () => pista.scrollBy({left: pista.clientWidth});
-pista.addEventListener("scroll", flechas);
-addEventListener("resize", flechas);
-flechas();
+document.querySelectorAll(".pista").forEach(pista => {
+  const [ant, sig] = pista.parentElement.querySelectorAll(".flechas button");
+  if (!ant || !sig) return;
+  const estado = () => {
+    ant.disabled = pista.scrollLeft <= 8;
+    sig.disabled = pista.scrollLeft >= pista.scrollWidth - pista.clientWidth - 8;
+  };
+  ant.onclick = () => pista.scrollBy({left: -pista.clientWidth});
+  sig.onclick = () => pista.scrollBy({left: pista.clientWidth});
+  pista.addEventListener("scroll", estado);
+  addEventListener("resize", estado);
+  estado();
+});
 </script>
+<script>document.addEventListener("DOMContentLoaded",()=>{const u=window.RY&&RY.usuario(),n=document.getElementById("nombre");if(u&&n&&!n.value)n.value=u.nombre;});</script>
 </body>
 </html>
