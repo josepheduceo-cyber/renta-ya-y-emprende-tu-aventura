@@ -181,7 +181,7 @@ select{width:100%;min-height:48px;padding:11px;border:2px solid #f1c4c6;border-r
 <script>
 // Prueba otras extensiones si el logo no es .png
 function otroLogo(img){
-  const ext=["jpg","jpeg","png","webp","svg"], i=+(img.dataset.i||0);
+  const ext=["jpg","jpeg","png","svg"], i=+(img.dataset.i||0);
   if(i<ext.length){img.dataset.i=i+1; img.src=img.getAttribute("src").replace(/\w+$/,ext[i]);} else img.onerror=null;
 }
 </script>
@@ -215,14 +215,45 @@ footer.lf{background:#7a0a10;color:#fff;padding:28px 20px;text-align:center}
 footer.lf a{color:#fff;margin:0 10px}
 </style>
 <script src="legal.js" defer></script>
+<meta name="description" content="Libro de Reclamaciones virtual de Renta YA. Registra tu reclamo o queja.">
+<meta name="theme-color" content="#d7141a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d7141a'/%3E%3Cpath fill='white' d='M10 40V30l9-2 8-10h18l9 10 5 2v10h-6a6 6 0 0 0-12 0H28a6 6 0 0 0-12 0z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Renta YA">
+<meta property="og:title" content="Libro de Reclamaciones | Renta YA">
+<meta property="og:description" content="Libro de Reclamaciones virtual de Renta YA. Registra tu reclamo o queja.">
+<meta property="og:image" content="assets/portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<style>.saltar{position:absolute;left:-999px;top:0;background:#fff;color:#b50f15;padding:10px 16px;z-index:100;border-radius:0 0 8px 0;font-weight:600}.saltar:focus{left:0}</style>
+<style>
+/* Corrección de presentación del formulario */
+form.rf{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;background:none;padding:0;margin:20px 0 0;border:0;border-radius:0;box-shadow:none;color:inherit}
+.rf>h2,.rf>fieldset,.rf>.nota,.rf>.btn,.rf>.error,.rf>label.op,.rf>label:has(textarea){grid-column:1/-1}
+.rf h2{margin:30px 0 4px;padding-bottom:6px;border-bottom:3px solid #f1c4c6;font-size:1.6rem}
+.rf label{font-size:1rem;margin-top:16px;line-height:1.35}
+.rf input:not([type=radio]):not([type=checkbox]),.rf textarea{width:100%;min-height:50px;border:1px solid #cdbfc0;border-radius:8px;padding:12px;font:inherit;background:#fff;color:#2a0a0c;margin-top:6px}
+.rf textarea{min-height:120px;resize:vertical}
+.rf input:focus,.rf textarea:focus{outline:3px solid #f6b3b6;border-color:#d7141a}
+.rf input[type=radio],.rf input[type=checkbox]{width:20px;height:20px;min-height:0;padding:0;margin:3px 0 0;flex:none;accent-color:#d7141a;border:0}
+.rf fieldset{border:0;padding:0;margin:8px 0 0;min-width:0}
+.rf label.op{display:flex;gap:12px;align-items:flex-start;font-weight:400;background:#fff0f0;border-radius:10px;padding:12px 14px;margin-top:10px}
+.rf>label.op:last-of-type{background:none;padding:12px 0}
+.rf .btn{width:100%;min-height:56px;font-size:1.1rem;margin-top:22px}
+@media(max-width:640px){form.rf{grid-template-columns:minmax(0,1fr)}}
+#hoja .aviso div{margin-top:6px}
+</style>
 </head>
 <body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header>
-  <a class="logo" href="renta-ya.html#inicio"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></a>
+  <a class="logo" href="renta-ya.html#inicio"><img src="assets/logo.webp" alt="¡Renta YA!" onerror="otroLogo(this)"></a>
   <nav><a href="renta-ya.html#clientes">Clientes</a><a href="como-funciona.html">Cómo funciona</a><a href="renta-ya.html#flota">Vehículos</a><a href="tarifas.html">Tarifas</a><a href="renta-ya.html#faq">Preguntas</a><a href="renta-ya.html#ubicacion">Ubicación</a></nav>
   <div class="acceso" id="acceso"><a class="ayuda" href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20necesito%20ayuda." target="_blank" rel="noopener">Ayuda</a><a href="cuenta.html#login">Iniciar sesión</a><a class="unirse" href="cuenta.html#unirse">Unirse</a></div>
 </header>
-<main class="doc">
+<main class="doc" id="contenido">
 <h1>Libro de Reclamaciones</h1>
 <p>Conforme al Código de Protección y Defensa del Consumidor, puedes registrar aquí un reclamo o una queja. Recibirás un número de registro y una copia de tu hoja.</p>
 <div class="aviso"><strong>Proveedor:</strong> <span data-e="titular"></span> (<span data-e="nombre"></span>) · RUC <span data-e="ruc"></span> · <span data-e="direccion"></span></div>
@@ -255,8 +286,8 @@ footer.lf a{color:#fff;margin:0 10px}
 </section>
 </main>
 <footer class="w">
-  <img class="fondo" src="assets/fondo.01.jpg" alt="" aria-hidden="true" onerror="otroLogo(this)">
-  <div class="fcol"><div class="logo"><img src="assets/logo.png" alt="¡Renta YA!" onerror="otroLogo(this)"></div><p>Alquila fácil, explora sin límites. Autos en Cusco con entrega en aeropuerto, hotel o terminal.</p></div>
+  <img class="fondo" src="assets/fondo.01.webp" alt="" aria-hidden="true" onerror="otroLogo(this)">
+  <div class="fcol"><div class="logo"><img src="assets/logo.webp" alt="¡Renta YA!" onerror="otroLogo(this)"></div><p>Alquila fácil, explora sin límites. Autos en Cusco con entrega en aeropuerto, hotel o terminal.</p></div>
   <div class="fcol"><h3>Contacto</h3><p>WhatsApp: <a href="https://wa.me/51930979269?text=Hola%20Renta%20YA%2C%20quiero%20alquilar%20un%20auto." target="_blank" rel="noopener">+51 930 979 269</a></p><p>Calle Chihuampata 345, San Blas, Cusco, Perú</p><p>Atención solo con cita</p></div>
   <div class="fcol"><h3>Enlaces</h3><ul><li><a href="renta-ya.html#clientes">Clientes</a></li><li><a href="como-funciona.html">Cómo funciona</a></li><li><a href="renta-ya.html#flota">Vehículos</a></li><li><a href="tarifas.html">Tarifas</a></li><li><a href="renta-ya.html#faq">Preguntas</a></li><li><a href="renta-ya.html#ubicacion">Ubicación</a></li></ul></div>
   <p class="fpie">© 2026 Renta YA · RUC: 10418381251 · <a href="#">Volver arriba</a></p>
